@@ -1,0 +1,48 @@
+.land { overflow-x: clip; background: radial-gradient(ellipse 80% 720px at 50% -160px, rgba(120, 119, 198, .3), transparent) var(--night); }
+.land-nav { position: absolute; inset: 0 0 auto; z-index: 5; display: flex; align-items: center; justify-content: space-between; height: 4rem; max-width: 80rem; margin: 0 auto; padding: 0 1rem; }
+.land-brand { color: var(--ice); font-weight: 600; } .land-brand small { display: block; font-size: 10px; font-weight: 400; color: #94a3b8; }
+
+/* The hero of the first site, unchanged: words, sizes, colours and the way it fades in. */
+.hero { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 10rem 4rem 4rem; }
+.hero h1 { font-size: 2.25rem; line-height: 2.5rem; font-weight: 600; padding: 1.75rem 0; } .hero h1 span { color: var(--ice); }
+.hero p { font-weight: 600; color: #71717a; }
+.hero > * { opacity: 0; animation: fade-in 1s ease-out forwards; } .hero h1 { animation-delay: .2s; } .hero p { animation-delay: .4s; } .hero div { animation-delay: .6s; }
+@keyframes fade-in { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: none; } }
+.hero div { display: flex; flex-direction: column; justify-content: center; gap: 1.5rem; width: 100%; margin: 1rem; }
+.hero-btn { display: inline-flex; align-items: center; justify-content: center; height: 2.5rem; padding: .5rem 1rem; border-radius: calc(.75rem - 2px); font-size: .875rem; font-weight: 500; background: var(--ice); color: #000; transition: background .15s; } .hero-btn:hover { background: rgba(153, 221, 253, .9); }
+.hero-btn.line { background: var(--night); color: #f8fafc; border: 1px solid #1f2937; } .hero-btn.line:hover { background: #1f2937; }
+@media (min-width: 768px) { .hero { min-height: 734px; padding: 14rem 10rem 10rem; } .hero h1 { font-size: 3.75rem; line-height: 1; } .hero p { font-size: 1.5rem; line-height: 2rem; padding: 0 10rem; } .hero div { flex-direction: row; gap: 1rem; } }
+@media (min-width: 768px) and (max-width: 1100px) { .hero { padding-inline: 4rem; } .hero p { padding: 0 4rem; } }
+
+/* the scenes, first as a plain page that reads in order */
+.scene { position: relative; display: grid; gap: 2.5rem; align-items: center; justify-items: center; padding: 14vh 6vw; background: linear-gradient(var(--ga), var(--gb)); color: var(--on); }
+.scene[data-ground="night"] { background: none; }
+.scene h2 { font-weight: 600; font-size: clamp(2.5rem, 5.4vw, 5.6rem); line-height: 1.03; letter-spacing: -.04em; text-wrap: balance; } .scene-text { max-width: 34rem; display: grid; gap: clamp(.8rem, 2vh, 1.5rem); justify-items: start; }
+.scene-text p { font-size: clamp(1.08rem, 1.5vw, 1.45rem); font-weight: 500; text-wrap: pretty; }
+.word { display: inline-block; white-space: nowrap; } .ch { display: inline-block; }
+.film-donkey, .film-wave { display: none; }
+.vis { width: min(100%, 34rem); }
+@media (min-width: 900px) { .scene { grid-template-columns: 1fr 1fr; } .scene[data-side="right"] .scene-text { order: 2; } }
+.scene.end { grid-template-columns: 1fr; text-align: center; } .scene.end .vis { width: auto; display: grid; justify-items: center; gap: clamp(1rem, 3vh, 2rem); } .scene.end h2 { font-size: clamp(3.2rem, 11vw, 10rem); } .scene.end p { font-weight: 500; }
+
+/* with motion: one pinned stage, and the scenes follow the scroll */
+.film[data-live] { height: 680svh; } .film[data-live] .stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.film[data-live] .scene { position: absolute; inset: 0; z-index: 3; background: none; padding: 5vh 6vw; visibility: hidden; } .film[data-live] .scene:first-of-type { visibility: visible; }
+.film[data-live] .film-donkey { display: block; position: absolute; left: 0; top: 0; z-index: 2; width: var(--dk, 20rem); will-change: transform; } .film-donkey .donkey { width: 100%; }
+.film[data-live] .film-wave { display: block; position: absolute; left: 0; right: 0; top: 0; height: 200%; z-index: 1; visibility: hidden; will-change: transform; background: linear-gradient(rgba(var(--crest), 0), rgba(var(--crest), .1) 8%, rgba(var(--crest), .42) 17%, rgba(var(--crest), .78) 25%, color-mix(in srgb, var(--ga) 93%, transparent) 34%, var(--ga) 43%, var(--ga) 50%, var(--gb)); }
+.film[data-live] .film-wave.side { height: 100%; right: auto; width: 200%; background: linear-gradient(90deg, rgba(var(--crest), 0), rgba(var(--crest), .1) 8%, rgba(var(--crest), .42) 17%, rgba(var(--crest), .78) 25%, color-mix(in srgb, var(--ga) 93%, transparent) 34%, var(--ga) 43%, var(--ga) 50%, var(--gb)); }
+.film[data-live] .vis { margin-top: calc(var(--dk, 20rem) * .62); }
+.film-blob { position: absolute; left: 50%; top: 50%; width: 200%; translate: -50% -50%; z-index: -1; overflow: visible; fill: rgba(var(--crest), .2); }
+@media (max-width: 899px) { .film[data-live] .scene:not(.end) { grid-template-rows: auto auto; align-content: center; gap: 4vh; justify-items: start; } .film[data-live] .scene:not(.end) .vis { justify-self: center; } .film[data-live] .scene-text { order: 2; } }
+
+/* what the scenes show */
+.v-areas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.5rem, 1.2vw, .9rem); } .v-areas a { display: grid; place-items: center; align-content: center; gap: .4rem; aspect-ratio: 1; border-radius: 22%; padding: .4rem; text-align: center; line-height: 1.15; background: linear-gradient(150deg, var(--ga), var(--gb)); color: var(--on); font-weight: 600; font-size: clamp(.76rem, 1.2vw, 1rem); } .v-areas .i { width: 42%; height: auto; stroke-width: 1.4; }
+.v-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(.5rem, 1.4vh, .9rem); } .v-steps li { display: flex; align-items: center; gap: 1rem; padding: clamp(.8rem, 2vh, 1.25rem) 1.3rem; border-radius: 1.6rem; background: var(--card); color: var(--text); font-weight: 600; font-size: clamp(1rem, 1.5vw, 1.3rem); } .v-steps li > .i { color: var(--ice); width: 2rem; height: 2rem; } .v-steps b { flex: 1; font-weight: 600; }
+.v-tick { position: relative; width: 2.3rem; height: 2.3rem; border-radius: 50%; border: 2px dashed var(--soft); flex: none; } .v-tick i { position: absolute; inset: -2px; border-radius: 50%; background: var(--ice); color: var(--ink); display: grid; place-items: center; } .v-tick .i { width: 1.3rem; height: 1.3rem; stroke-width: 3; }
+.v-week { display: grid; gap: clamp(.35rem, 1.2vh, .7rem); padding: clamp(1rem, 2.4vh, 1.6rem); border-radius: 2rem; background: var(--card); color: var(--text); } .v-week div { display: grid; grid-template-columns: 2rem repeat(7, 1fr); gap: clamp(.35rem, .8vw, .6rem); align-items: center; } .v-week span { aspect-ratio: 1; border-radius: 50%; border: 2px dashed #5b629a; } .v-week span i { display: block; width: calc(100% + 4px); height: calc(100% + 4px); margin: -2px; border-radius: 50%; background: linear-gradient(150deg, rgba(var(--crest), .55), transparent 70%), linear-gradient(150deg, var(--ga), var(--gb)); }
+.v-week .none { color: #ffb4b4; } .v-week .none span { border-color: #ffb4b4; }
+.v-care { display: grid; gap: .9rem; } .v-line { padding: clamp(1.1rem, 3vh, 1.8rem) 1.6rem; border-radius: 2rem; background: var(--ice); color: var(--ink); font-weight: 600; font-size: clamp(1.35rem, 2.4vw, 2.1rem); line-height: 1.2; letter-spacing: -.02em; } .v-icons { display: grid; grid-template-columns: repeat(4, 1fr); gap: .8rem; } .v-icons span { display: grid; place-items: center; height: clamp(3.4rem, 9vh, 5rem); border-radius: 1.5rem; background: var(--card); color: var(--ice); } .v-icons .i { width: 2.1rem; height: 2.1rem; }
+
+.all { display: grid; gap: 2.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); max-width: 76rem; margin: 0 auto; padding: 4rem 6vw; } .all h2 { font-weight: 600; font-size: 1.5rem; letter-spacing: -.02em; color: var(--ice); } .all li a { display: block; padding: .55rem 0; color: #dfe4f5; } .all a:hover { text-decoration: underline; text-underline-offset: .2em; }
+.foot { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem 1.6rem; padding: 2rem 1rem; font-size: .95rem; color: #cbd5e1; } .foot a { padding: .6rem 0; } .foot a:hover { color: #fff; }
+@media (prefers-reduced-motion: reduce) { .hero > * { animation: none; opacity: 1; } }

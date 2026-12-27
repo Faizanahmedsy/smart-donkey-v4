@@ -1,129 +1,45 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/*
+ * The colours of the first Smart Donkey site: midnight, the light blue of "smart" and "donkey" as the
+ * main colour, and the indigo and violet of its gradients.
+ *
+ * --ga and --gb are a page's colour, --crest the bright front of the wave, --glow the light on it,
+ * --on what is readable on it.
+ */
+:root { --ice: #99ddfd; --night: #000212; --ink: #000212; --card: #11132c; --cell: #1b1e40; --line: #343964; --text: #f8fafc; --soft: #b6bddb; --bad: #ff9f9f; color-scheme: dark; }
+:root, [data-ground="night"] { --ga: #14152f; --gb: #000212; --crest: 153, 221, 253; --glow: 120, 119, 198; --on: #f8fafc; }
+[data-ground="ice"] { --ga: #99ddfd; --gb: #6bb9ee; --crest: 255, 255, 255; --glow: 255, 255, 255; --on: #000212; }
+[data-ground="cyan"] { --ga: #2fc6ee; --gb: #178fd0; --crest: 214, 244, 255; --glow: 190, 240, 255; --on: #000212; }
+[data-ground="indigo"] { --ga: #455eb5; --gb: #2b3a8c; --crest: 200, 212, 255; --glow: 150, 170, 255; --on: #fff; }
+[data-ground="blue"] { --ga: #2546c0; --gb: #131f86; --crest: 170, 200, 255; --glow: 90, 140, 255; --on: #fff; }
+[data-ground="violet"] { --ga: #673fd7; --gb: #41249e; --crest: 214, 200, 255; --glow: 170, 140, 255; --on: #fff; }
+[data-ground="orchid"] { --ga: #9238dc; --gb: #5c1c9f; --crest: 236, 205, 255; --glow: 205, 140, 255; --on: #fff; }
+[data-ground="haze"] { --ga: #6665b8; --gb: #434288; --crest: 224, 223, 255; --glow: 175, 174, 240; --on: #fff; }
+[data-ground="deep"] { --ga: #14506e; --gb: #092230; --crest: 153, 221, 253; --glow: 90, 180, 220; --on: #fff; }
 
-@layer base {
-  :root {
-    --background: 0 0% 100%;
-    --foreground: 224 71.4% 4.1%;
-    --card: 0 0% 100%;
-    --card-foreground: 224 71.4% 4.1%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 224 71.4% 4.1%;
-    --primary: 262.1 83.3% 57.8%;
-    --primary-foreground: 210 20% 98%;
-    --secondary: 220 14.3% 95.9%;
-    --secondary-foreground: 220.9 39.3% 11%;
-    --muted: 220 14.3% 95.9%;
-    --muted-foreground: 220 8.9% 46.1%;
-    --accent: 220 14.3% 95.9%;
-    --accent-foreground: 220.9 39.3% 11%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 20% 98%;
-    --border: 220 13% 91%;
-    --input: 220 13% 91%;
-    --ring: 262.1 83.3% 57.8%;
-    --radius: 0.75rem;
-  }
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--night); -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: var(--font), system-ui, sans-serif; color: var(--text); line-height: 1.5; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, ul, dl, dd, figure { margin: 0; padding: 0; }
+ul { list-style: none; }
+button, input { font: inherit; color: inherit; }
+button { border: 0; background: none; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+button:disabled { cursor: default; }
+a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid var(--ice); outline-offset: 3px; }
+[data-ground="ice"] :focus-visible, [data-ground="cyan"] :focus-visible { outline-color: var(--ink); }
 
-  .dark {
-    --background: 224 71.4% 4.1%;
-    --foreground: 210 20% 98%;
-    --card: 224 71.4% 4.1%;
-    --card-foreground: 210 20% 98%;
-    --popover: 224 71.4% 4.1%;
-    --popover-foreground: 210 20% 98%;
-    --primary: 263.4 70% 50.4%;
-    --primary-foreground: 210 20% 98%;
-    --secondary: 215 27.9% 16.9%;
-    --secondary-foreground: 210 20% 98%;
-    --muted: 215 27.9% 16.9%;
-    --muted-foreground: 217.9 10.6% 64.9%;
-    --accent: 215 27.9% 16.9%;
-    --accent-foreground: 210 20% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 20% 98%;
-    --border: 215 27.9% 16.9%;
-    --input: 215 27.9% 16.9%;
-    --ring: 263.4 70% 50.4%;
-  }
-}
+.i { width: 1.5rem; height: 1.5rem; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.i .f { fill: currentColor; fill-opacity: .28; stroke: none; }
 
-/* body {
-  background: linear-gradient(
-    178.1deg,
-    rgb(60, 55, 106) 8.5%,
-    rgb(23, 20, 69) 82.4%
-  );
-} */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 2.75rem; padding: 0 1.15rem; border-radius: 99px; background: var(--ice); color: var(--ink); font-weight: 600; white-space: nowrap; }
+.btn:disabled { opacity: .45; }
+.btn.big { min-height: 3.5rem; padding: 0 1.8rem; font-size: 1.1rem; }
 
-@layer utilities {
-  .bg-page-gradient {
-    background-image: radial-gradient(
-      ellipse 80% 50% at 50% -20%,
-      rgba(120, 119, 198, 0.3),
-      transparent
-    );
-  }
-}
+.donkey { display: block; overflow: visible; }
+.dk-fur { fill: #8088bd; } .dk-in { fill: #c8b6f2; } .dk-mane { fill: #2b2f63; } .dk-nose { fill: #e6f5fe; } .dk-ink { fill: #000212; }
+.dk-smile { fill: none; stroke: #000212; stroke-width: 7; stroke-linecap: round; }
+.dk-eye { fill: #fff; } .dk-lid { fill: #6d75ab; transform: scaleY(0); transform-box: fill-box; transform-origin: 50% 0; }
+.dk-glass { fill: none; stroke: #99ddfd; stroke-width: 9; stroke-linecap: round; }
 
-@layer base {
-  * {
-    @apply border-border;
-  }
-  body {
-    @apply bg-background text-foreground;
-  }
-}
-
-/* @layer components {
-  .bg-custom-gradiant {
-    background: linear-gradient(165deg, black, #000212, #092230);
-  }
-} */
-
-/* Apply a background gradient that is black and has blured gradiant of blue color */
-/* 
-@layer components {
-  .bg-gradient {
-    background: linear-gradient(
-      90deg,
-      hsl(var(--background) / 0.8),
-      hsl(var(--background) / 0.8) 50%,
-      hsl(var(--background) / 0.8)
-    );
-  }
-} */
-
-/* @layer components {
-  .bg-custom-image { */
-/* background: linear-gradient(165deg, #000000, darkslategrey, darkslategrey);
-    backdrop-filter: blur(10px); */
-/* background: linear-gradient(
-      165deg,
-      #000000,
-      darkslategrey,
-      #030303,
-      darkslategrey
-    ); */
-/* background: linear-gradient(180deg, #000000 0%, #1c2332 80%);
-    backdrop-filter: blur(12px); */
-/* } */
-
-/* .bg-custom-image {
-    background-image: url("../public/bg4.png");
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-position: center;
-  } */
-
-/* .bg-custom-image {
-    background: linear-gradient(
-      90deg,
-      rgba(0, 0, 0, 0.7),
-      rgba(0, 0, 0, 0.7) 30%,
-      hsl(var(--background) / 0.8)
-    );
-    backdrop-filter: blur(5px);
-  } */
-/* } */
+.lost { min-height: 100svh; display: grid; place-content: center; justify-items: center; gap: 1.5rem; padding: 2rem; text-align: center; }
+.lost .donkey { width: 12rem; } .lost h1 { font-size: 2.2rem; line-height: 1.1; }
