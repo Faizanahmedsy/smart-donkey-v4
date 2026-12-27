@@ -5,6 +5,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { calm, enter, gsap, useIso, useTouch } from "@/lib/motion";
 import { useS, useWake } from "@/lib/store";
+import Brand from "./Brand";
+import Foot from "./Foot";
 import Icon from "./Icon";
 import Settings from "./Settings";
 import Wave from "./Wave";
@@ -67,10 +69,11 @@ export default function Frame({ children }) {
     <div className="app">
       <div id="sky" aria-hidden><i /><i /></div>
       <header className="head">
-        <Link href="/" className="brand">Smart Donkey</Link>
+        <Brand />
         <button type="button" className="round" aria-label="Settings" onClick={() => setSettings(true)}><Icon name="settings" /></button>
       </header>
       <Stage>{children}</Stage>
+      <Foot />
       {ready && <><Wave /><CareCard /><Settings open={settings} onClose={() => setSettings(false)} /></>}
       <Tabs />
       <Toast />

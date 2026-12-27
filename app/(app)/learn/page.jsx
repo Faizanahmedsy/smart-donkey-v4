@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Icon from "@/components/Icon";
+import Art from "@/components/Art";
 import { Pips } from "@/components/Progress";
 import { Title } from "@/components/kit";
 import { SITE, ld } from "@/lib/site";
@@ -16,7 +16,7 @@ export default function Learn() {
       <div className="top"><Title>What school didn’t teach you</Title></div>
       <div className="tiles">
         {SUBJECTS.map((s) => (
-          <Link key={s.id} href={linkTo(s)} data-in data-ground={s.ground} className="tile"><Icon name={s.icon} /><h2>{s.name}</h2><p>{s.intro}</p><Pips id={s.id} /></Link>
+          <Link key={s.id} href={linkTo(s)} data-in data-ground={s.ground} className="tile"><Art name={s.icon} /><h2>{s.name}</h2><p>{s.intro}</p><Pips id={s.id} /></Link>
         ))}
       </div>
     </div>

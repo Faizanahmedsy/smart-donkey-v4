@@ -5,7 +5,10 @@ import { useEffect, useRef } from "react";
 import { calm } from "@/lib/motion";
 import { AUTHOR, SITE, ld } from "@/lib/site";
 import { SUBJECTS, linkTo } from "@/lib/subjects";
+import Art from "./Art";
+import Brand from "./Brand";
 import Donkey from "./Donkey";
+import Foot from "./Foot";
 import Icon from "./Icon";
 
 const Letters = ({ text }) => text.split(" ").map((w, i) => <span key={i} aria-hidden><span className="word">{[...w].map((c, k) => <span key={k} className="ch">{c}</span>)}</span> </span>);
@@ -13,10 +16,20 @@ const Letters = ({ text }) => text.split(" ").map((w, i) => <span key={i} aria-h
 const [money, talk, body] = SUBJECTS;
 const WEEK = [[money, "1101110"], [talk, "0000000"], [body, "0111011"]];
 
+// What floats round the headline: [drawing, name, address].
+const FLOATS = [
+  ["wallet", money.name, linkTo(money)],
+  ["video", "Short videos", "/learn"],
+  ["chat", talk.name, linkTo(talk)],
+  ["dumbbell", body.name, linkTo(body)],
+  ["week", "Your week", "/week"],
+  ["water", "Water reminders", "/reminders"],
+];
+
 const SCENES = [
   {
     ground: "night", title: "What school didn’t teach you", text: "How to handle money, how to talk to people, how to look after your body.",
-    vis: <div className="v-areas">{SUBJECTS.map((s) => <Link key={s.id} href={linkTo(s)} data-ground={s.ground} className="pop"><Icon name={s.icon} />{s.name}</Link>)}</div>,
+    vis: <div className="v-areas">{SUBJECTS.map((s) => <Link key={s.id} href={linkTo(s)} data-ground={s.ground} className="pop"><Art name={s.icon} />{s.name}</Link>)}</div>,
   },
   {
     ground: "ice", title: "One good video, not twenty", text: "Every topic has one short video, and they come in an order that makes sense.",
@@ -55,12 +68,24 @@ export default function Landing() {
     <div className="land">
       <script type="application/ld+json" dangerouslySetInnerHTML={ld({ "@type": "WebSite", name: "Smart Donkey", url: SITE, inLanguage: "en", description: "Free lessons on personal finance, communication and physical health.", publisher: AUTHOR })} />
       <header className="land-nav">
-        <Link href="/" className="land-brand">Smart Donkey<small>by faizanahmed</small></Link>
+        <Brand />
+        <nav aria-label="Main">
+          <Link href="/learn">Learn</Link>
+          <Link href="/today" className="wide">Today</Link>
+          <Link href="/week" className="wide">Week</Link>
+          <Link href="/reminders" className="wide">Reminders</Link>
+          <Link href={linkTo(money, money.lessons[0])} className="pri">Start</Link>
+        </nav>
       </header>
-      <section className="hero">
+      <section className="hero" data-ground="blue">
+        <i className="glow" aria-hidden /><i className="glow" aria-hidden />
+        <ul className="floats">
+          {FLOATS.map(([art, name, href], i) => <li key={art} className={`f${i}`}><Link href={href}><Art name={art} /><span>{name}</span></Link></li>)}
+        </ul>
+        <div className="eyes" aria-hidden><Donkey /></div>
         <h1>Become as <span>smart</span> as a fox and as diligent as a <span>donkey</span></h1>
         <p>Smart Donkey is a goldmine of resources collected from all over the internet to help you learn things that actually matters in life</p>
-        <div>
+        <div className="hero-go">
           <Link href="/learn" className="hero-btn line">Explore</Link>
           <Link href="/today" className="hero-btn">Get Started</Link>
         </div>
@@ -82,16 +107,7 @@ export default function Landing() {
         </div>
       </main>
 
-      <section className="all">
-        {SUBJECTS.map((s) => <div key={s.id}><h2><Link href={linkTo(s)}>{s.name}</Link></h2><ul>{s.lessons.map((l) => <li key={l.slug}><Link href={linkTo(s, l)}>{l.title}</Link></li>)}</ul></div>)}
-      </section>
-
-      <footer className="foot">
-        <a href="https://faizansaiyed.in">Faizanahmed Saiyed</a>
-        <a href="https://github.com/Faizanahmedsy">GitHub</a>
-        <a href="https://www.linkedin.com/in/faizanahmed-saiyed/">LinkedIn</a>
-        <a href="mailto:saiyed.faizanahmed1@gmail.com">Email</a>
-      </footer>
+      <Foot />
     </div>
   );
 }

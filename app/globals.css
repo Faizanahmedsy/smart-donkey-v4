@@ -36,10 +36,30 @@ a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transpar
 .btn.big { min-height: 3.5rem; padding: 0 1.8rem; font-size: 1.1rem; }
 
 .donkey { display: block; overflow: visible; }
-.dk-fur { fill: #8088bd; } .dk-in { fill: #c8b6f2; } .dk-mane { fill: #2b2f63; } .dk-nose { fill: #e6f5fe; } .dk-ink { fill: #000212; }
-.dk-smile { fill: none; stroke: #000212; stroke-width: 7; stroke-linecap: round; }
-.dk-eye { fill: #fff; } .dk-lid { fill: #6d75ab; transform: scaleY(0); transform-box: fill-box; transform-origin: 50% 0; }
-.dk-glass { fill: none; stroke: #99ddfd; stroke-width: 9; stroke-linecap: round; }
+.dk-eye { fill: #fff; } .dk-ink { fill: #000212; } .dk-lid { fill: #6d75ab; transform: scaleY(0); }
+.dk-happy { fill: none; stroke: #000212; stroke-width: 15; stroke-linecap: round; }
+.dk-rim, .dk-glass { fill: none; stroke-linecap: round; } .dk-rim { stroke: #99ddfd; stroke-width: 30; } .dk-glass { stroke: #000212; stroke-width: 16; }
+
+.brand { display: inline-flex; align-items: center; gap: .6rem; min-height: 3rem; padding: 0 1.1rem 0 .9rem; border-radius: 99px; background: #f1f8ff; color: var(--ink); font-weight: 600; white-space: nowrap; box-shadow: 0 10px 30px -10px rgba(0, 2, 18, .6); }
+.brand .donkey { width: 2.4rem; }
+
+/* the end of every page: a pale sheet, the lessons, and the name very big */
+.foot { position: relative; overflow: hidden; margin-top: 3rem; padding: 3.5rem max(1.2rem, 5vw) 2rem; border-radius: 2.5rem 2.5rem 0 0; background: #e9f6ff; color: var(--ink); }
+.foot-lists { display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); max-width: 72rem; margin: 0 auto; }
+.foot-lists nav { padding: .6rem; border-radius: 1.8rem; background: #fff; box-shadow: 0 1rem 2.4rem -1.6rem rgba(19, 31, 134, .55); }
+.foot-head { display: flex; align-items: center; gap: .7rem; padding: 1rem 1.1rem; border-radius: 1.3rem; background: linear-gradient(150deg, var(--ga), var(--gb)); color: var(--on); font-weight: 600; font-size: 1.15rem; }
+.foot-lists ul { padding: .4rem 1.1rem .5rem; margin: 0; } .foot-lists li + li { border-top: 2px dashed #c9dcf0; } .foot-lists li a { display: block; padding: .6rem 0; font-weight: 500; } .foot-lists li a:hover { color: #2546c0; }
+.foot-links { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin: 2.5rem 0 1rem; }
+.foot-links a { display: inline-flex; align-items: center; min-height: 2.9rem; padding: 0 1.2rem; border-radius: 99px; background: #fff; font-weight: 600; box-shadow: 0 .8rem 1.6rem -1rem rgba(19, 31, 134, .6); } .foot-links a:hover { background: var(--ice); }
+.foot-name { max-width: 82rem; margin: 2rem auto 0; }
+.foot-name > .donkey { width: clamp(8rem, 22vw, 17rem); margin: 0 auto; }
+.foot-name > div { display: flex; flex-wrap: wrap; gap: 0 2%; justify-content: center; } .foot-name > div svg { min-width: 0; max-width: 100%; overflow: visible; }
+.foot-name text { font-family: var(--font), system-ui, sans-serif; font-weight: 600; font-size: 220px; fill: #fff; stroke: #000212; stroke-width: 14; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 18 16; paint-order: stroke; animation: run 9s linear infinite; }
+.foot-name text.under { fill: #99ddfd; stroke: #99ddfd; stroke-dasharray: none; animation: none; }
+@keyframes run { to { stroke-dashoffset: -340; } }
+@media (max-width: 700px) { .foot-name > div svg { flex-basis: 100% !important; } .foot-name text { stroke-width: 10; } }
+@media (prefers-reduced-motion: reduce) { .foot-name text { animation: none; } }
 
 .lost { min-height: 100svh; display: grid; place-content: center; justify-items: center; gap: 1.5rem; padding: 2rem; text-align: center; }
 .lost .donkey { width: 12rem; } .lost h1 { font-size: 2.2rem; line-height: 1.1; }
+@media (max-width: 379px) { .brand { gap: .4rem; padding: 0 .8rem 0 .7rem; font-size: .9rem; } .brand .donkey { width: 2rem; } .land-nav nav a { padding: 0 11px !important; } }
